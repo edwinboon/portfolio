@@ -1,6 +1,34 @@
 version: 2
 updates:
+  # De SSH-app
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Kleine updates samen in één pull request, grote versiesprongen los
+      kleine-updates:
+        update-types:
+          - minor
+          - patch
+
+  # De webpagina
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    groups:
+      kleine-updates:
+        update-types:
+          - minor
+          - patch
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      kleine-updates:
+        update-types:
+          - minor
+          - patch
