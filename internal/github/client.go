@@ -19,7 +19,8 @@ type Repo struct {
 	Language    string `json:"language"`
 }
 
-const apiURL = "https://api.github.com/users/edwinboon/repos"
+// Most recently updated first; without this GitHub returns the first 30 by name.
+const apiURL = "https://api.github.com/users/edwinboon/repos?sort=pushed&per_page=30"
 
 func FetchRepos() ([]Repo, error) {
 	resp, err := httpClient.Get(apiURL)
