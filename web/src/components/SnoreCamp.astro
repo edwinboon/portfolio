@@ -1,0 +1,144 @@
+---
+// Everything on this page comes from our own server: no fonts, scripts or images from others.
+const { lang } = Astro.props as { lang: 'en' | 'nl' };
+const mail = 'hello@edwinboon.dev';
+const t = {
+  en: {
+    description: 'A cosy pixel art logic puzzle: give every camper a spot, then turn the lights out.',
+    intro: 'Give every camper a spot, then turn the lights out. A cosy logic puzzle, coming to iPhone.',
+    other: 'Nederlands', otherUrl: '/snore-camp/nl/',
+    off: 'Lights out', on: 'Back to day', alt: 'A puzzle in the snow camp, with all guests in their spot',
+    support: 'Help',
+    mail: 'Something wrong, or a question? Send a mail and say which phone you have and which puzzle you are on.',
+    faq: [
+      ['Is there always a solution?', 'Yes, every puzzle has exactly one, and you never have to guess. Stuck? Tap Hint.'],
+      ['What is free?', 'The forest, with 30 puzzles, and a new daily puzzle every day. The camp pass opens the beach, the mountains and the snow with a single payment. There is no subscription.'],
+      ['I have a new phone. Where is my camp pass?', 'Use the same Apple account and the camps normally open by themselves. If not, go to Settings, Camp pass, and tap Restore purchase.'],
+      ['Can I get my money back?', 'Apple handles payments and refunds. Ask for one at reportaproblem.apple.com.'],
+      ['How do I stop the reminders?', 'Go to Settings in the game and tap Reminder until it says off.'],
+    ],
+    privacy: 'Privacy',
+    short: 'Snore Camp does not collect any data about you. There is no account, no advertising and no tracking.',
+    policy: [
+      ['On your phone', 'Your progress, settings and daily streak are stored on your phone only. I never receive them. Deleting the app deletes them too. If you back up your phone, they may be part of that backup.'],
+      ['Reminders', 'If you turn on the daily reminder, your phone plans it by itself. Nothing is sent to a server.'],
+      ['Buying the camp pass', 'Apple handles the payment. I do not see your name, your card or your Apple account. Apple does show me sales figures.'],
+      ['Sharing a result', 'You choose where the text goes. The game itself sends nothing.'],
+      ['Sending a mail', 'I use your address and message only to answer you.'],
+      ['Changes', 'If this ever changes, you will read it here first.'],
+    ],
+    updated: 'Last changed on 1 January 2027. Snore Camp is made by Edwin Boon in the Netherlands.',
+  },
+  nl: {
+    description: 'Een gezellige logische puzzel in pixelart: geef elke kampeerder een plek en doe het licht uit.',
+    intro: 'Geef elke kampeerder een plek en doe het licht uit. Een gezellige logische puzzel, binnenkort op de iPhone.',
+    other: 'English', otherUrl: '/snore-camp/',
+    off: 'Licht uit', on: 'Naar de dag', alt: 'Een puzzel in het sneeuwkamp, met alle gasten op hun plek',
+    support: 'Hulp',
+    mail: 'Gaat er iets mis, of heb je een vraag? Stuur een mail en vertel welke telefoon je hebt en bij welke puzzel je bent.',
+    faq: [
+      ['Is er altijd een oplossing?', 'Ja, elke puzzel heeft er precies één, en je hoeft nooit te gokken. Zit je vast? Tik op Hint.'],
+      ['Wat is gratis?', 'Het bos, met 30 puzzels, en elke dag een nieuwe dagpuzzel. De kampeerpas opent het strand, de bergen en de sneeuw met één betaling. Er is geen abonnement.'],
+      ['Ik heb een nieuwe telefoon. Waar is mijn kampeerpas?', 'Gebruik hetzelfde Apple-account, dan gaan de kampen normaal vanzelf open. Zo niet, ga dan naar Instellingen, Kampeerpas, en tik op Aankoop terugzetten.'],
+      ['Kan ik mijn geld terugkrijgen?', 'Apple regelt betalingen en terugbetalingen. Vraag het aan via reportaproblem.apple.com.'],
+      ['Hoe zet ik de herinnering uit?', 'Ga in het spel naar Instellingen en tik op Herinnering tot er uit staat.'],
+    ],
+    privacy: 'Privacy',
+    short: 'Snore Camp verzamelt geen gegevens over jou. Er is geen account, geen reclame en geen tracking.',
+    policy: [
+      ['Op je telefoon', 'Je voortgang, instellingen en dagreeks staan alleen op je telefoon. Ik krijg ze nooit te zien. Verwijder je de app, dan zijn ze ook weg. Maak je een reservekopie van je telefoon, dan kunnen ze daarin zitten.'],
+      ['Herinneringen', 'Zet je de dagelijkse herinnering aan, dan plant je telefoon die zelf. Er gaat niets naar een server.'],
+      ['De kampeerpas kopen', 'Apple regelt de betaling. Ik zie je naam, je kaart en je Apple-account niet. Wel laat Apple me verkoopcijfers zien.'],
+      ['Een uitslag delen', 'Jij kiest waar de tekst heen gaat. Het spel zelf verstuurt niets.'],
+      ['Een mail sturen', 'Ik gebruik je adres en bericht alleen om je te antwoorden.'],
+      ['Wijzigingen', 'Verandert hier ooit iets aan, dan lees je dat eerst hier.'],
+    ],
+    updated: 'Laatst gewijzigd op 1 januari 2027. Snore Camp is gemaakt door Edwin Boon in Nederland.',
+  },
+}[lang];
+const guests = ['family', 'guitarist', 'goat', 'snowman', 'fisher', 'snorer'];
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snore Camp</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content="Snore Camp" />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:image" content="https://edwinboon.dev/snore-camp/night.png" />
+    <meta name="theme-color" content="#1d1542" />
+    <link rel="icon" href="/snore-camp/icon.png" />
+    <link rel="alternate" hreflang="en" href="https://edwinboon.dev/snore-camp/" />
+    <link rel="alternate" hreflang="nl" href="https://edwinboon.dev/snore-camp/nl/" />
+  </head>
+  <body>
+    <header>
+      <nav><a href="#support">{t.support}</a><a href="#privacy">{t.privacy}</a><a href={t.otherUrl}>{t.other}</a></nav>
+      <h1>Snore Camp</h1>
+      <p>{t.intro}</p>
+      <div class="camp" id="camp">
+        <img src="/snore-camp/day.png" alt={t.alt} />
+        <img src="/snore-camp/night.png" alt="" class="night" />
+      </div>
+      <button id="lights" data-off={t.off} data-on={t.on} aria-pressed="false">{t.off}</button>
+    </header>
+    <main>
+      <div class="guests" aria-hidden="true">{guests.map((g) => <img src={`/snore-camp/${g}.png`} alt="" />)}</div>
+      <section id="support">
+        <h2>{t.support}</h2>
+        {t.faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+        <p class="card">{t.mail}<br /><a href={`mailto:${mail}`}>{mail}</a></p>
+      </section>
+      <section id="privacy">
+        <h2>{t.privacy}</h2>
+        <p class="card">{t.short}</p>
+        {t.policy.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+        <p class="small">{t.updated}</p>
+      </section>
+    </main>
+    <script>
+      const button = document.getElementById('lights') as HTMLButtonElement;
+      button.addEventListener('click', () => {
+        const dark = document.getElementById('camp')!.classList.toggle('dark');
+        button.textContent = dark ? button.dataset.on! : button.dataset.off!;
+        button.setAttribute('aria-pressed', String(dark));
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  @font-face { font-family: 'Jersey 10'; src: url('/snore-camp/Jersey10.ttf'); font-display: swap; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; background: #1d1542; }
+  body { color: #fff3d6; font: 17px/1.6 system-ui, sans-serif; }
+  header, section { width: min(100% - 32px, 620px); margin: 0 auto; }
+  header { text-align: center; padding: 20px 0 48px; }
+  header p { font-size: 19px; color: #cdbdf0; text-wrap: balance; margin-bottom: 24px; }
+  nav { display: flex; justify-content: center; gap: 28px; }
+  nav a { font: 24px 'Jersey 10', monospace; padding: 8px 0; }
+  a { color: #ffd84f; text-underline-offset: 4px; }
+  h1, h2, h3, button { font-family: 'Jersey 10', monospace; font-weight: 400; line-height: 1.1; }
+  h1 { font-size: clamp(64px, 18vw, 112px); margin: 28px 0 8px; }
+  h2 { font-size: 48px; margin-bottom: 8px; }
+  h3 { font-size: 27px; margin: 24px 0 2px; color: #ffd84f; }
+  img { image-rendering: pixelated; }
+  .camp { position: relative; width: min(100%, 344px); margin: 0 auto; border: 4px solid #2a1a2e; }
+  .camp img { display: block; width: 100%; }
+  .camp .night { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s; }
+  .camp.dark .night { opacity: 1; }
+  button { margin-top: 16px; min-width: 220px; padding: 12px 20px; font-size: 30px; color: #fff; background: #d8412f; border: 4px solid #2a1a2e; cursor: pointer; }
+  button:hover { background: #c23826; }
+  :focus-visible { outline: 3px solid #ffd84f; outline-offset: 3px; }
+  main { background: #2a2056; padding-bottom: 64px; }
+  .guests { display: flex; justify-content: center; gap: 8px; padding: 32px 16px 0; }
+  .guests img { width: min(68px, 14vw); }
+  section { padding-top: 48px; }
+  .card { background: #f8e6bb; color: #2a1a2e; border: 4px solid #2a1a2e; padding: 16px 20px; margin: 24px 0 0; }
+  .card a { color: #a32a1b; }
+  .small { margin-top: 32px; font-size: 15px; color: #cdbdf0; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .camp .night { transition: none; } }
+</style>
