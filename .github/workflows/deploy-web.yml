@@ -43,4 +43,5 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           source: web/dist/
+          strip_components: 1 # web/dist/ wordt dist/, de map die Caddy toont
           target: /var/www/edwinboon.dev/
