@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.edwinboon.snorecamp",
+      "sha256_cert_fingerprints": ["6D:C1:F9:CF:5A:49:B3:87:97:7F:70:1E:E4:C0:67:4E:43:1F:7D:69:85:80:6F:B1:87:2C:0E:C4:EE:6B:88:D4"]
+    }
+  }
+]
