@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["WG4JD5P247.dev.edwinboon.snorecamp"],
+        "components": [{ "/": "/snore-camp/daily/*" }]
+      }
+    ]
+  }
+}

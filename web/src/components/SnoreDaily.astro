@@ -1,0 +1,74 @@
+---
+// Where a shared daily puzzle leads to. With Snore Camp on your phone, the link opens the game instead of this page.
+const { lang } = Astro.props as { lang: 'en' | 'nl' };
+const t = {
+  en: {
+    url: '/snore-camp/daily/', home: '/snore-camp/',
+    title: 'Snore Camp: the daily puzzle', description: 'Give every camper a spot, then turn the lights out. Can you solve it too?',
+    head: 'Can you solve it too?', number: 'Daily puzzle #',
+    text: 'Someone sent you the daily puzzle of Snore Camp. Everyone gets the same one: give every camper a spot, turn the lights out and see who sleeps.',
+    soon: 'Coming soon to iPhone. Already have the game? Open this link on your phone, straight from the message.', more: 'More about Snore Camp',
+    alt: 'A camp at night, with sleeping campers around a fire',
+  },
+  nl: {
+    url: '/snore-camp/daily/nl/', home: '/snore-camp/nl/',
+    title: 'Snore Camp: de dagpuzzel', description: 'Geef elke kampeerder een plek en doe het licht uit. Lukt het jou ook?',
+    head: 'Lukt het jou ook?', number: 'Dagpuzzel #',
+    text: 'Iemand stuurde je de dagpuzzel van Snore Camp. Iedereen krijgt dezelfde: geef elke kampeerder een plek, doe het licht uit en kijk wie er slaapt.',
+    soon: 'Binnenkort op de iPhone. Heb je het spel al? Open deze link dan op je telefoon, rechtstreeks vanuit het bericht.', more: 'Meer over Snore Camp',
+    alt: 'Een kamp in de nacht, met slapende kampeerders rond een vuur',
+  },
+}[lang];
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:image" content="https://edwinboon.dev/snore-camp/card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1d1542" />
+    <link rel="canonical" href={`https://edwinboon.dev${t.url}`} />
+    <link rel="icon" href="/snore-camp/icon.png" />
+  </head>
+  <body>
+    <main>
+      <img src="/snore-camp/card.png" alt={t.alt} width="1200" height="630" />
+      <p class="number" data-text={t.number} hidden></p>
+      <h1>{t.head}</h1>
+      <p>{t.text}</p>
+      <p class="card">{t.soon}</p>
+      <p><a href={t.home}>{t.more}</a></p>
+    </main>
+    <script>
+      const n = new URLSearchParams(location.search).get('n') ?? '';
+      const label = document.querySelector<HTMLElement>('.number')!;
+      if (/^[1-9]\d{0,5}$/.test(n)) {
+        label.textContent = label.dataset.text + n;
+        label.hidden = false;
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  @font-face { font-family: 'Jersey 10'; src: url('/snore-camp/Jersey10.ttf'); font-display: swap; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #1d1542; color: #fff3d6; font: 18px/1.6 system-ui, sans-serif; }
+  main { width: min(100% - 32px, 620px); margin: 0 auto; padding: 24px 0 64px; text-align: center; }
+  img { display: block; width: 100%; height: auto; border: 4px solid #2a1a2e; image-rendering: pixelated; }
+  h1 { font: 400 clamp(44px, 12vw, 68px)/1.1 'Jersey 10', monospace; margin: 4px 0 12px; }
+  p { text-wrap: pretty; margin-top: 20px; }
+  .number { font: 30px/1.1 'Jersey 10', monospace; color: #ffd84f; margin-top: 28px; }
+  .card { background: #f8e6bb; color: #2a1a2e; border: 4px solid #2a1a2e; padding: 16px 20px; }
+  a { color: #ffd84f; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid #ffd84f; outline-offset: 3px; }
+</style>
